@@ -1,59 +1,64 @@
-# Airbnb-Inspired React Application
+# Airbnb Inspired Homepage
 
-This project is a React application that replicates the main features of the Airbnb homepage. The primary focus is on building a responsive and interactive user interface using React hooks, functional components, and modern styling techniques like CSS modules.
+A React app that recreates the Airbnb homepage, with login, listing pages, bookings and separate views for users, hosts and admins.
 
-## Project Description
+## Features
 
-This application simulates a simplified version of the Airbnb homepage, including key components such as the navbar, search bar, property categories, listing cards, and a footer. It is designed to be mobile-responsive and includes the following features:
+- Navbar, search bar, scrollable category list, listing cards and footer
+- Listing details page
+- Sign up, log in and log out with JWT
+- Role based pages: user profile, host listing management, admin tools for adding listings and managing users
+- Bookings
+- Responsive layout using CSS modules
 
-- **Navbar**: Includes a logo, navigation links (Home, Experiences, Online Experiences), and a user menu for login/signup.
-- **SearchBar**: Allows users to input a location and trigger searches.
-- **Categories**: Provides a horizontal scrollable list of property categories (e.g., Beachfront, Cabins, Trending).
-- **ListingCard**: Displays property details such as images, titles, property type, number of guests, bedrooms, bathrooms, price, and rating.
-- **Footer**: Includes links to various pages (Support, Community, Hosting, About), social media icons, and copyright information.
+## Tech
 
-The application uses React's `useState` and `useEffect` hooks for state management and side effects like fetching mock listing data and updating the display when different categories are selected.
+- Frontend: React and Vite
+- Backend: Node.js, Express and MongoDB (in `backend_authentication`)
 
-## Setup Instructions
+## Setup
 
-1. **Clone the repository:**
+### Frontend
 
-   ```bash
-   git clone https://github.com/HarisMajeed05/Airbnb-Inspired-Homepage.git
-   ```
+```bash
+npm install
+npm run dev
+```
 
-2. **Navigate into the project directory:**
+Open http://localhost:5173.
 
-   ```bash
-   cd Airbnb-Inspired-Homepage
-   ```
+### Backend
 
-3. **Install dependencies:**
+```bash
+cd backend_authentication
+npm install
+```
 
-   Make sure you have [Node.js](https://nodejs.org/) installed. Then, install the project dependencies:
+Create a `.env` file in that folder:
 
-   ```bash
-   npm install
-   ```
+```
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret
+```
 
-4. **Run the development server:**
+Start the server on port 4000:
 
-   Start the project locally by running:
+```bash
+node auth.mjs
+```
 
-   ```bash
-   npm run dev
-   ```
+## Folder structure
 
-5. **Open the application:**
-
-   Once the server is running, open your browser and go to `http://localhost:3000` to view the application.
-
-## Assumptions & Design Decisions
-
-- **Responsiveness**: The app has been designed to be responsive across multiple screen sizes, especially for mobile and tablet views.
-- **State Management**: The `useState` hook is used for managing local component states like active categories and search inputs.
-- **Mock Data**: For simplicity, mock data is used for listings, and no real API integration is implemented.
-- **CSS Modules**: The project uses CSS modules for scoped and modular styling, ensuring that styles don't conflict with each other.
-- **Component-Based Structure**: The project is structured around reusable components like `Navbar`, `SearchBar`, `Categories`, `ListingCard`, and `Footer`, to maintain a clear and maintainable codebase.
-
----
+```
+src/
+  components/
+    Admin/    AddListing, ManageUsers
+    Auth/     Login, Signup, Logout
+    User/     MyProfile
+    host/     ManageHostListings
+    Navbar, SearchBar, Categories, ListingCard, ListingDetails, Footer
+  listings/
+  styles/
+backend_authentication/
+  auth.mjs
+```
